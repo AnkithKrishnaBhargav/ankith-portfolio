@@ -38,7 +38,7 @@ export type Key = {
 export const keys: readonly Key[] = [
   { value: '9.31', label: 'CGPA' },
   { value: 'Bangalore', label: 'Location' },
-  { value: 'BE in AIML', label: 'BMSCE' },
+  { value: 'B.E - AIML', label: 'BMSCE' },
 ];
 
 export type CaseId = 'carbon' | 'solar' | 'evacuation' | 'markets';

@@ -1454,43 +1454,70 @@ code {
 }
 
 .rail__in {
-  position: relative;
+  container-type: inline-size;
   max-width: 560px;
   height: 100%;
   margin-inline: auto;
-  padding: 0 16px;
+  padding-inline: 12px;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 7px;
-}
-
-.rail__label {
-  display: flex;
+  align-items: center;
   justify-content: space-between;
-  color: var(--stone);
-  font-size: 12px;
-  line-height: 1;
+  gap: clamp(6px, 2vw, 14px);
 }
 
-.rail__now {
-  display: flex;
-  align-items: baseline;
-  gap: 0.45em;
-  min-width: 0;
+.rail__touch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 0.35em;
+  height: 100%;
   color: var(--ink);
-  font-size: 11px;
+  font-size: clamp(8px, 2.7cqi, 11px);
   font-weight: 640;
   font-variation-settings: 'wght' 640;
-  letter-spacing: 0.12em;
+  letter-spacing: clamp(0.04em, 0.5cqi, 0.12em);
   line-height: 1;
+  text-decoration: none;
   text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
 }
 
-.rail__brand {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.rail__touch:hover {
+  opacity: 0.72;
+}
+
+.rail__arrow {
+  display: inline-block;
+  background-image: linear-gradient(135deg, #39e6c0 10%, #a66cff 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rail__identity {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.4em;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(7.4px, 2.5cqi, 11px);
+  font-weight: 640;
+  font-variation-settings: 'wght' 640;
+  letter-spacing: clamp(0.01em, 0.35cqi, 0.12em);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.rail__identity:hover {
+  opacity: 0.72;
 }
 
 .rail__dash,
@@ -1499,53 +1526,6 @@ code {
   color: var(--stone);
   font-weight: 500;
   font-variation-settings: 'wght' 500;
-}
-
-.rail__section {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.rail__bars {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 4px;
-}
-
-.rail__seg {
-  position: relative;
-  display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--hair);
-}
-
-/* Tap target spans the whole rail height above each segment. */
-.rail__seg::before {
-  content: '';
-  position: absolute;
-  inset: -26px 0 -10px;
-}
-
-.rail__seg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--ink);
-  transform-origin: left center;
-  transform: scaleX(var(--p, 0));
-}
-
-.rail__seg[aria-current] {
-  background: var(--lilac);
 }
 
 .pt {
@@ -1562,21 +1542,26 @@ code {
   padding-inline: 0;
 }
 
-/* Crop: roughly x 140–610, y 50–590 of the 751×994 source, i.e. mid-chest up. */
+/* Same horizontal scale as the full photograph. The frame ends at the top of the belt. */
 .hp__photo {
   position: relative;
-  aspect-ratio: 470 / 540;
-  border-radius: var(--radius);
-  overflow: hidden;
 }
 
-.hp__photo img {
-  position: absolute;
-  left: -29.79%;
-  top: -9.26%;
-  width: 159.79%;
-  max-width: none;
-  height: auto;
+.hp__frame {
+  position: relative;
+  aspect-ratio: 751 / 930;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card);
+}
+
+.hp__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
 .portrait .intro {
@@ -2090,6 +2075,10 @@ code {
   left: 18px;
   top: -50px;
   width: 108px;
+}
+
+.portrait .curiosity__copy {
+  order: -1;
 }
 
 .portrait .curiosity__title {

@@ -1,54 +1,30 @@
-import { useCallback, useRef } from 'react';
+import { useRef } from 'react';
 import { ChapterHead, Chapters, Footer, type CaseProps } from './Chapters';
-import { chapterIds, chapters, keys, person } from './content';
+import { keys, person } from './content';
 import { Intro, type IntroPhase } from './Intro';
 import { CaseFacts, CaseVisual } from './Sketch';
-import { useActiveSection, useCaseTrack } from './scroll';
+import { useCaseTrack } from './scroll';
 import { Tilt } from './tilt';
 
-const RAIL = 40;
-
 function Rail() {
-  const segments = useRef<(HTMLAnchorElement | null)[]>([]);
-  const fill = useCallback((progress: number[]) => {
-    progress.forEach((p, i) => segments.current[i]?.style.setProperty('--p', p.toFixed(3)));
-  }, []);
-  const active = useActiveSection(chapterIds, RAIL + 24, fill);
-  const current = chapters[active];
-
   return (
-    <nav className="rail" aria-label="Sections">
+    <header className="rail">
       <div className="rail__in">
-        <p className="rail__label" aria-live="polite">
-          <span className="rail__now">
-            <span className="rail__brand">{person.name}</span>
-            <span className="rail__dash" aria-hidden="true">
-              —
-            </span>
-            <span className="rail__role">{person.mark}</span>
-            {current && <span className="rail__section">{current.short}</span>}
+        <a className="rail__identity" href="#top">
+          <span className="rail__brand">{person.name}</span>
+          <span className="rail__dash" aria-hidden="true">
+            —
           </span>
-          <span className="num">
-            {current ? `${String(active + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')}` : ''}
+          <span className="rail__role">{person.mark}</span>
+        </a>
+        <a className="rail__touch" href="#contact">
+          Get in touch
+          <span className="rail__arrow" aria-hidden="true">
+            ↗
           </span>
-        </p>
-        <ol className="rail__bars">
-          {chapters.map((c, i) => (
-            <li key={c.id}>
-              <a
-                ref={(el) => {
-                  segments.current[i] = el;
-                }}
-                className="rail__seg"
-                href={`#${c.id}`}
-                aria-label={c.short}
-                aria-current={active === i ? 'location' : undefined}
-              />
-            </li>
-          ))}
-        </ol>
+        </a>
       </div>
-    </nav>
+    </header>
   );
 }
 
@@ -56,13 +32,15 @@ function Hero({ phase }: { phase: IntroPhase }) {
   return (
     <section className="hp" data-intro={phase} aria-labelledby="hero-name">
       <div className="hp__photo">
-        <img
-          src={person.portrait.src}
-          alt={person.portrait.alt}
-          width={person.portrait.width}
-          height={person.portrait.height}
-          fetchPriority="high"
-        />
+        <div className="hp__frame">
+          <img
+            src={person.portrait.src}
+            alt={person.portrait.alt}
+            width={person.portrait.width}
+            height={person.portrait.height}
+            fetchPriority="high"
+          />
+        </div>
       </div>
       <Intro />
       <ul className="keys hp__keys">
