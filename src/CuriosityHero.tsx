@@ -1,43 +1,65 @@
-import { useLayoutEffect, useRef } from 'react';
 import { Tilt } from './tilt';
 
 const steps = [
   {
-    n: '1',
-    title: 'Research\n& Explore',
+    n: '01',
+    title: 'Research',
     icon: 'search' as const,
-    note: 'there has to be\na better way...',
-    place: 'n1',
+    note: 'there has to be a better way...',
+    angle: -90,
+    notePos: 'top-right',
   },
   {
-    n: '2',
-    title: 'Build\na prototype',
+    n: '02',
+    title: 'Prototype',
     icon: 'wrench' as const,
-    note: 'let me try\nbuilding it myself',
-    place: 'n2',
+    note: 'let me try it myself',
+    angle: -18,
+    notePos: 'right',
   },
   {
-    n: '3',
-    title: 'Break it\n(usually does)',
+    n: '03',
+    title: 'Break it',
     icon: 'bug' as const,
-    note: 'okay... why\ndid that happen?',
-    place: 'n3',
+    note: 'okay... why did that happen?',
+    angle: 54,
+    notePos: 'bottom-right',
   },
   {
-    n: '4',
-    title: 'Understand\n& Improve',
+    n: '04',
+    title: 'Understand',
     icon: 'bulb' as const,
-    note: 'what did I miss?\ncan this be better?',
-    place: 'n4',
+    note: 'what did I miss?',
+    angle: 126,
+    notePos: 'bottom-left',
   },
   {
-    n: '5',
+    n: '05',
     title: 'Ship it',
     icon: 'rocket' as const,
-    note: 'now make it\nactually useful?',
-    place: 'n5',
+    note: 'now make it useful',
+    angle: 198,
+    notePos: 'left',
   },
 ] as const;
+
+const RING = {
+  w: 680,
+  h: 450,
+  cx: 340,
+  cy: 218,
+  r: 148,
+} as const;
+
+function ringPoint(deg: number) {
+  const rad = (deg * Math.PI) / 180;
+  return {
+    x: RING.cx + RING.r * Math.cos(rad),
+    y: RING.cy + RING.r * Math.sin(rad),
+  };
+}
+
+const chevronAngles = steps.map((step) => step.angle + 36);
 
 const cards = [
   {
@@ -124,189 +146,130 @@ function Glyph({ name }: { name: (typeof steps)[number]['icon'] | (typeof cards)
   );
 }
 
-function FlowNode({
-  n,
-  title,
-  icon,
-  className,
-}: {
-  n?: string;
-  title: string;
-  icon?: (typeof steps)[number]['icon'];
-  className?: string;
-}) {
+function FlowRing() {
   return (
-    <Tilt className={className ? `flow-node ${className}` : 'flow-node'}>
-      {n && <span className="flow-node__n">{n}</span>}
-      {icon && (
-        <span className="flow-node__icon">
-          <Glyph name={icon} />
-        </span>
-      )}
-      <span className="flow-node__title">
-        {title.split('\n').map((line, index, lines) => (
-          <span key={line}>
-            {line}
-            {index < lines.length - 1 && <br />}
-          </span>
-        ))}
-      </span>
-    </Tilt>
+    <div className="flow-ring">
+      <svg
+        className="flow-ring__svg"
+        viewBox={`0 0 ${RING.w} ${RING.h}`}
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient
+            id="flow-ring-stroke"
+            gradientUnits="userSpaceOnUse"
+            x1={RING.cx - RING.r}
+            y1={RING.cy - RING.r}
+            x2={RING.cx + RING.r}
+            y2={RING.cy + RING.r}
+          >
+            <stop offset="0%" stopColor="#39e6c0" />
+            <stop offset="100%" stopColor="#a66cff" />
+          </linearGradient>
+        </defs>
+        <circle
+          cx={RING.cx}
+          cy={RING.cy}
+          r={RING.r}
+          fill="none"
+          stroke="url(#flow-ring-stroke)"
+          strokeWidth="1.5"
+          opacity="0.55"
+        />
+        {chevronAngles.map((deg) => {
+          const { x, y } = ringPoint(deg);
+          return (
+            <path
+              key={deg}
+              d="M -3.4 -4 L 3.4 0 L -3.4 4"
+              transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(deg + 90).toFixed(1)})`}
+              fill="none"
+              stroke="url(#flow-ring-stroke)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.82"
+            />
+          );
+        })}
+      </svg>
+
+      <div
+        className="flow-ring__center"
+        style={{
+          left: `${(RING.cx / RING.w) * 100}%`,
+          top: `${(RING.cy / RING.h) * 100}%`,
+        }}
+      >
+        <p className="flow-ring__caveat">a random question</p>
+        <p className="flow-ring__ask">What if...?</p>
+        <p className="flow-ring__caveat flow-ring__caveat--sub">every project starts here</p>
+      </div>
+
+      <ol className="flow-ring__steps">
+        {steps.map((step) => {
+          const { x, y } = ringPoint(step.angle);
+          return (
+            <li
+              key={step.n}
+              className="flow-ring__slot"
+              style={{
+                left: `${(x / RING.w) * 100}%`,
+                top: `${(y / RING.h) * 100}%`,
+              }}
+            >
+              <Tilt className="flow-pill">
+                <span className="flow-pill__n num">{step.n}</span>
+                <span className="flow-pill__icon">
+                  <Glyph name={step.icon} />
+                </span>
+                <span className="flow-pill__title">{step.title}</span>
+              </Tilt>
+              <p className={`flow-note flow-note--${step.notePos}`}>{step.note}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 
-/** Leaves the source, then runs into the target along its own horizontal midline so the stroke stays under the note. */
-function curve(from: { x: number; y: number }, to: { x: number; y: number }) {
-  const midY = (from.y + to.y) / 2;
-  return `M ${from.x.toFixed(1)} ${from.y.toFixed(1)} C ${from.x.toFixed(1)} ${midY.toFixed(1)}, ${to.x.toFixed(1)} ${to.y.toFixed(1)}, ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
-}
-
-function FlowConnector() {
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  useLayoutEffect(() => {
-    const svg = svgRef.current;
-    const root = svg?.parentElement;
-    if (!svg || !root) return;
-
-    const draw = () => {
-      const box = root.getBoundingClientRect();
-      if (box.width < 2 || box.height < 2) return;
-      const point = (el: Element, ax: number, ay: number) => {
-        const rect = el.getBoundingClientRect();
-        return {
-          x: ((rect.left + rect.width * ax - box.left) / box.width) * 1000,
-          y: ((rect.top + rect.height * ay - box.top) / box.height) * 680,
-        };
-      };
-      const ask = root.querySelector('.flow-node--ask');
-      const nodes = [...root.querySelectorAll('.flow-slot .flow-node')];
-      const paths = [...svg.querySelectorAll<SVGPathElement>('.flow-paths--narrow path')];
-      const back = svg.querySelector<SVGPathElement>('.flow-return--narrow');
-      if (!ask || nodes.length < 5 || paths.length < 5 || !back) return;
-
-      const links: Array<[{ x: number; y: number }, { x: number; y: number }]> = [
-        [point(ask, 1, 0.55), point(nodes[0], 0, 0.55)],
-        [point(nodes[0], 0.55, 1), point(nodes[1], 0, 0.45)],
-        [point(nodes[1], 0.35, 1), point(nodes[2], 1, 0.4)],
-        [point(nodes[3], 0.75, 1), point(nodes[4], 0, 0.5)],
-      ];
-      links.forEach(([from, to], index) => {
-        const pathIndex = index < 3 ? index : index + 1;
-        paths[pathIndex].setAttribute('d', curve(from, to));
-      });
-
-      const aroundNote = point(nodes[2], 1, 0.78);
-      const intoFourth = point(nodes[3], 1, 0.62);
-      const outside = Math.max(aroundNote.x, intoFourth.x) + 36;
-      paths[3].setAttribute(
-        'd',
-        `M ${aroundNote.x.toFixed(1)} ${aroundNote.y.toFixed(1)} C ${outside.toFixed(1)} ${aroundNote.y.toFixed(1)}, ${outside.toFixed(1)} ${intoFourth.y.toFixed(1)}, ${intoFourth.x.toFixed(1)} ${intoFourth.y.toFixed(1)}`,
-      );
-
-      const start = point(nodes[4], 0.25, 1);
-      const end = point(ask, 0.4, 1);
-      const gutter = Math.max(16, point(nodes[3], 0, 0.5).x - 56);
-      back.setAttribute(
-        'd',
-        `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} C ${gutter.toFixed(1)} ${(start.y + 24).toFixed(1)}, ${gutter.toFixed(1)} ${(end.y + 36).toFixed(1)}, ${end.x.toFixed(1)} ${end.y.toFixed(1)}`,
-      );
-    };
-
-    draw();
-    const observer = new ResizeObserver(draw);
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, []);
-
+function FlowList() {
   return (
-    <svg ref={svgRef} className="flow-svg" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="flow-stroke" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#39E6C0" />
-          <stop offset="1" stopColor="#A66CFF" />
-        </linearGradient>
-        <linearGradient id="flow-return" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#A66CFF" />
-          <stop offset="1" stopColor="#39E6C0" />
-        </linearGradient>
-        <filter id="flow-glow" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="2.2" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 1.4 L8.2 5 L0 8.6" fill="none" stroke="#39E6C0" strokeWidth="1.3" />
-        </marker>
-      </defs>
-      <g
-        className="flow-paths flow-paths--wide"
-        fill="none"
-        stroke="url(#flow-stroke)"
-        strokeWidth="1.25"
-        opacity="0.7"
-        markerEnd="url(#flow-arrow)"
-        filter="url(#flow-glow)"
-      >
-        <path d="M290 108 C 360 78, 410 62, 455 70" />
-        <path d="M590 100 C 640 125, 670 155, 655 190" />
-        <path d="M630 245 C 590 285, 540 310, 510 330" />
-        <path d="M450 390 C 400 425, 370 450, 350 475" />
-        <path d="M300 530 C 250 555, 220 575, 210 600" />
-      </g>
-      <path
-        className="flow-return flow-return--wide"
-        d="M180 620 C 40 540, 30 280, 150 130"
-        fill="none"
-        stroke="url(#flow-return)"
-        strokeWidth="1.25"
-        opacity="0.55"
-        markerEnd="url(#flow-arrow)"
-        filter="url(#flow-glow)"
-      />
-      <g
-        className="flow-paths flow-paths--narrow"
-        fill="none"
-        stroke="url(#flow-stroke)"
-        strokeWidth="1.25"
-        opacity="0.7"
-        markerEnd="url(#flow-arrow)"
-        filter="url(#flow-glow)"
-      >
-        <path d="M300 78 C 380 90, 430 120, 455 155" />
-        <path d="M640 210 C 700 235, 720 255, 680 275" />
-        <path d="M600 330 C 540 355, 490 375, 450 395" />
-        <path d="M360 440 C 300 465, 260 485, 240 510" />
-        <path d="M320 545 C 380 570, 450 590, 490 610" />
-      </g>
-      <path
-        className="flow-return flow-return--narrow"
-        d="M360 650 C 80 580, 40 220, 180 80"
-        fill="none"
-        stroke="url(#flow-return)"
-        strokeWidth="1.25"
-        opacity="0.55"
-        markerEnd="url(#flow-arrow)"
-        filter="url(#flow-glow)"
-      />
-    </svg>
+    <div className="flow-list">
+      <p className="flow-list__lead">a random question</p>
+      <p className="flow-list__ask">What if...?</p>
+      <ol className="flow-list__steps">
+        {steps.map((step, index) => (
+          <li
+            key={step.n}
+            className={
+              index === steps.length - 1
+                ? 'flow-list__row flow-list__row--last'
+                : `flow-list__row flow-list__row--${index + 1}`
+            }
+          >
+            <span className="flow-list__rail" aria-hidden="true">
+              <span className="flow-list__badge num">{step.n}</span>
+              {index < steps.length - 1 && <span className="flow-list__line" />}
+            </span>
+            <span className="flow-list__body">
+              <span className="flow-list__title">{step.title}</span>
+              <span className="flow-list__note">{step.note}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p className="flow-list__back">↺ ...and back to the next question</p>
+    </div>
   );
 }
 
 function CuriosityFlow() {
   return (
     <div className="curiosity__flow">
-      <FlowConnector />
-      <p className="note note--question">A random question</p>
-      <FlowNode className="flow-node--ask" title="What if...?" />
-      {steps.map((step) => (
-        <div key={step.n} className={`flow-slot flow-slot--${step.place}`}>
-          <p className={`note note--${step.place}`}>{step.note}</p>
-          <FlowNode n={step.n} title={step.title} icon={step.icon} />
-        </div>
-      ))}
+      <FlowRing />
+      <FlowList />
     </div>
   );
 }

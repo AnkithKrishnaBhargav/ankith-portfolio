@@ -90,10 +90,10 @@ export const chapters: readonly Chapter[] = [
   },
   {
     id: 'markets',
-    short: 'Markets',
-    kicker: '01 · Markets',
+    short: 'Liquidity',
+    kicker: '01 · Liquidity',
     title: 'As the book thins',
-    subtitle: 'Liquidity collapse in electronic markets',
+    subtitle: 'Liquidity Lab: how electronic markets break',
     meta: ['Ongoing', 'IJASI paper'],
     link: {
       label: 'Liquidity_Simulation',
@@ -194,7 +194,7 @@ export type PlateLead =
   | { kind: 'figures'; figures: readonly { value: string; label: string }[] }
   | { kind: 'chips'; label: string; items: readonly string[] };
 
-export type PlateRow = { k: string; v?: string; items?: readonly string[] };
+export type PlateRow = { k: string; v?: string | readonly string[]; items?: readonly string[] };
 
 export type Plate = {
   lead?: PlateLead;
@@ -289,30 +289,35 @@ export const cases: Record<CaseId, Case> = {
       rows: [
         {
           k: 'About',
-          v: 'A limit-order book for studying how liquidity fails. The work is ongoing.',
+          v: 'A research platform for studying how liquidity disappears from electronic markets. A C++20 limit order book sits at the core, with a Python research layer and an interactive web app on top.',
         },
         {
           k: 'Happening',
-          v: 'Market makers, momentum, liquidity, noise, institutional, and PPO agents trade on a price-time-priority book while the market is hit with sell-offs, freezes, volatility spikes, and panics.',
+          v: 'Market makers and momentum, liquidity, noise and institutional traders share a price-time-priority book with a PPO-trained market maker. The market is hit with sell-offs, liquidity freezes, volatility spikes and panics. Every run is seeded and replayable, and the web app checks each figure against its raw data.',
         },
         {
           k: 'Gained',
-          v: 'A simulator that shows spread, depth, liquidity, and flash-crash risk under those shocks.',
+          v: [
+            'Scales to 100,000 agents: 515,213 orders matched in 3.8 s (about 134k orders/s) in 619 MB.',
+            'Across 25 runs per regime, freezes crashed the market 44% of the time and panics 64%; plain sell-offs never did.',
+            'Under a sell shock, one market maker crashed in 20 of 20 runs; with two or more, 0 of 20.',
+          ],
         },
         {
           k: 'Stack',
           items: [
+            'C++20',
+            'CMake',
             'Python',
             'PyTorch',
             'Gymnasium',
-            'Stable-Baselines3',
-            'Ray/RLlib',
-            'Streamlit',
-            'Plotly',
             'NumPy',
-            'pandas',
-            'SciPy',
-            'SQLite',
+            'FastAPI',
+            'Pydantic',
+            'React',
+            'TypeScript',
+            'D3',
+            'Vite',
           ],
         },
       ],
