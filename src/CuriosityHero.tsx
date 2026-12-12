@@ -360,7 +360,7 @@ function HeroCopy() {
         I like the part where <em className="curiosity__wonder">“I wonder if...”</em> becomes{' '}
         <em className="curiosity__built">“I built it.”</em>
       </p>
-      <a className="curiosity__cta" href="#carbon">
+      <a className="curiosity__cta" href="#markets">
         Explore My Projects <span aria-hidden="true">→</span>
       </a>
     </div>

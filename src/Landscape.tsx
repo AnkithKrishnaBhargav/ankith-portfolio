@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { ChapterHead, Chapters, Footer, type CaseProps } from './Chapters';
 import { chapterIds, chapters, keys, person } from './content';
-import { Intro, type IntroPhase } from './Intro';
+import { Intro } from './Intro';
 import { CaseFacts, CaseVisual } from './Sketch';
 import { useActiveSection, useCaseTrack, useScrolledPast } from './scroll';
 import { Tilt } from './tilt';
@@ -37,9 +37,9 @@ function Header() {
   );
 }
 
-function Hero({ phase }: { phase: IntroPhase }) {
+function Hero() {
   return (
-    <section className="hl" data-intro={phase} aria-labelledby="hero-name">
+    <section className="hl" aria-labelledby="hero-name">
       <div className="hl__stage">
         <div className="wrap hl__grid">
           <div className="hl__text">
@@ -100,12 +100,12 @@ function CaseSpread({ chapter, id }: CaseProps) {
   );
 }
 
-export function Landscape({ introPhase }: { introPhase: IntroPhase }) {
+export function Landscape() {
   return (
     <div className="landscape">
       <Header />
       <main id="top">
-        <Hero phase={introPhase} />
+        <Hero />
         <Chapters Case={CaseSpread} />
       </main>
       <Footer />

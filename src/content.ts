@@ -21,13 +21,21 @@ export const person = {
 export const intro = {
   open: 'Open to AI/ML roles & research',
   title: 'Artificial Intelligence & Machine Learning Engineer',
-  who: 'I am a final-year B.E. undergraduate in Artificial Intelligence and Machine Learning at BMS College of Engineering, with a strong interest in building practical, end-to-end AI systems.',
-  what: [
-    'My work spans machine learning, natural language processing, generative AI, retrieval-augmented generation, and data-driven applications. I enjoy taking AI solutions beyond theory, working through data preparation, model development, evaluation, API integration, and deployment-oriented workflows.',
-    'Academic projects, hands-on experimentation, and an internship are part of that. Through them I have worked with Python, machine learning libraries, NLP pipelines, vector embeddings, RAG architectures, FastAPI, Git, and pytest.',
-    'I am particularly interested in building and deploying AI systems that combine machine learning with practical software engineering.',
-    'I am always interested in connecting with professionals and teams working on meaningful problems in AI and technology.',
+  headlineLead: 'I build AI for when things',
+  headlinePhrases: [
+    'get unpredictable.',
+    'stop being fair.',
+    'start to break.',
+    'need to scale.',
   ],
+  edu: 'Final-year B.E. AIML undergraduate at BMSCE.',
+  body: 'I’m drawn to problems where the textbook answer stops working: when the data turns noisy, conditions shift mid-run, or “fair” and “efficient” pull in opposite directions. I work across machine learning, NLP and generative AI, and I take ideas past the notebook, through data, models and evaluation, into systems that hold up when someone actually uses them.',
+  pubCard: {
+    title: 'When an idea holds up, I write it up.',
+    sub: 'Two papers published in 2026, at IEEE and IJASI',
+    cta: 'Read the papers',
+    href: '#publications',
+  },
 } as const;
 
 export type Key = {
@@ -36,14 +44,20 @@ export type Key = {
 };
 
 export const keys: readonly Key[] = [
-  { value: '9.31', label: 'CGPA' },
+  { value: '9.36', label: 'CGPA' },
   { value: 'Bangalore', label: 'Location' },
   { value: 'B.E - AIML', label: 'BMSCE' },
 ];
 
 export type CaseId = 'carbon' | 'solar' | 'evacuation' | 'markets';
 
-export type ChapterId = CaseId | 'experience' | 'archive' | 'record' | 'contact';
+export type ChapterId =
+  | CaseId
+  | 'experience'
+  | 'publications'
+  | 'archive'
+  | 'record'
+  | 'contact';
 
 export type Link = { label: string; href: string };
 
@@ -56,13 +70,69 @@ export type Chapter = {
   meta: readonly string[];
   link?: Link;
   paper?: Link;
+  publishedLink?: Link;
 };
 
 export const chapters: readonly Chapter[] = [
   {
+    id: 'experience',
+    short: 'Experience',
+    kicker: 'Experience',
+    title: 'Trainee AI Analyst Intern, MathCo (The Math Company)',
+    meta: ['June 2026 – September 2026'],
+  },
+  {
+    id: 'publications',
+    short: 'Publications',
+    kicker: 'Publications',
+    title: 'Research, written up.',
+    meta: [],
+  },
+  {
+    id: 'markets',
+    short: 'Markets',
+    kicker: '01 · Markets',
+    title: 'As the book thins',
+    subtitle: 'Liquidity collapse in electronic markets',
+    meta: ['Ongoing', 'IJASI paper'],
+    link: {
+      label: 'Liquidity_Simulation',
+      href: 'https://github.com/AnkithKrishnaBhargav/Liquidity_Simulation',
+    },
+    paper: {
+      label: 'IJASI paper',
+      href: 'https://drive.google.com/file/d/19K4SyiHBeWw9s7q9oDLaBdnwU1767gxz/view?usp=drive_link',
+    },
+    publishedLink: {
+      label: 'DOI',
+      href: 'https://doi.org/10.5281/zenodo.24300586',
+    },
+  },
+  {
+    id: 'solar',
+    short: 'Solar',
+    kicker: '02 · Solar',
+    title: 'A forecast that travels',
+    subtitle:
+      'Solar power output prediction using PSO-optimised LSTM with CUDA-accelerated training',
+    meta: ['IEEE paper'],
+    link: {
+      label: 'SolarOutput_LSTM_CUDA',
+      href: 'https://github.com/AnkithKrishnaBhargav/SolarOutput_LSTM_CUDA',
+    },
+    paper: {
+      label: 'IEEE paper',
+      href: 'https://drive.google.com/file/d/1yAqXACZc46imeZiM6Bzgz5QiZVSLTsTA/view?usp=drive_link',
+    },
+    publishedLink: {
+      label: 'IEEE Xplore',
+      href: 'https://ieeexplore.ieee.org/document/11765336',
+    },
+  },
+  {
     id: 'carbon',
     short: 'Carbon',
-    kicker: '01 · Carbon',
+    kicker: '03 · Carbon',
     title: 'At the limit',
     subtitle: 'Fair allocation of carbon credits under emissions heterogeneity',
     meta: ['Draft paper'],
@@ -76,26 +146,9 @@ export const chapters: readonly Chapter[] = [
     },
   },
   {
-    id: 'solar',
-    short: 'Solar',
-    kicker: '02 · Solar',
-    title: 'A forecast that travels',
-    subtitle:
-      'Solar power output prediction using PSO-optimised LSTM with CUDA-accelerated training',
-    meta: ['Draft paper'],
-    link: {
-      label: 'SolarOutput_LSTM_CUDA',
-      href: 'https://github.com/AnkithKrishnaBhargav/SolarOutput_LSTM_CUDA',
-    },
-    paper: {
-      label: 'Draft paper',
-      href: 'https://drive.google.com/file/d/1yAqXACZc46imeZiM6Bzgz5QiZVSLTsTA/view?usp=drive_link',
-    },
-  },
-  {
     id: 'evacuation',
     short: 'Evacuation',
-    kicker: '03 · Evacuation',
+    kicker: '04 · Evacuation',
     title: 'A route still open',
     subtitle: 'Disaster evacuation optimisation agent',
     meta: ['GitHub project'],
@@ -103,29 +156,6 @@ export const chapters: readonly Chapter[] = [
       label: 'Disaster_Evacuation_agent',
       href: 'https://github.com/AnkithKrishnaBhargav/Disaster_Evacuation_agent',
     },
-  },
-  {
-    id: 'markets',
-    short: 'Markets',
-    kicker: '04 · Markets',
-    title: 'As the book thins',
-    subtitle: 'Liquidity collapse in electronic markets',
-    meta: ['Ongoing', 'Draft paper'],
-    link: {
-      label: 'Liquidity_Simulation',
-      href: 'https://github.com/AnkithKrishnaBhargav/Liquidity_Simulation',
-    },
-    paper: {
-      label: 'Draft paper',
-      href: 'https://drive.google.com/file/d/19K4SyiHBeWw9s7q9oDLaBdnwU1767gxz/view?usp=drive_link',
-    },
-  },
-  {
-    id: 'experience',
-    short: 'Experience',
-    kicker: 'Experience',
-    title: 'Trainee AI Analyst Intern, MathCo (The Math Company)',
-    meta: ['June 2026 – September 2026'],
   },
   {
     id: 'archive',
@@ -309,6 +339,81 @@ export const experience: readonly Beat[] = [
   },
 ];
 
+/* ---------- Publications ---------- */
+
+export type Publication = {
+  venue: string;
+  status: 'Published' | 'Draft';
+  title: string;
+  authors: readonly string[];
+  context: string;
+  externalLinks?: readonly Link[];
+  paper: Link;
+  code: Link;
+  projectHref: `#${CaseId}`;
+};
+
+export const publications: readonly Publication[] = [
+  {
+    venue: 'IEEE ICSIT 2026',
+    status: 'Published',
+    title: 'Solar Power Output Prediction Using PSO-Optimized LSTM with CUDA-Accelerated Training',
+    authors: ['Abhijna S P', 'Ankith Krishna Bhargav', 'Abhay K R Gowda', 'Amogh K S'],
+    context:
+      '2026 International Conference on Sustainability, Innovation & Technology (ICSIT), Nagpur, 26–27 September 2026 · DOI 10.1109/ICSIT70359.2026.11765336',
+    externalLinks: [
+      { label: 'IEEE Xplore', href: 'https://ieeexplore.ieee.org/document/11765336' },
+    ],
+    paper: {
+      label: 'Read paper',
+      href: 'https://drive.google.com/file/d/1yAqXACZc46imeZiM6Bzgz5QiZVSLTsTA/view?usp=drive_link',
+    },
+    code: {
+      label: 'Code',
+      href: 'https://github.com/AnkithKrishnaBhargav/SolarOutput_LSTM_CUDA',
+    },
+    projectHref: '#solar',
+  },
+  {
+    venue: 'IJASI 2026',
+    status: 'Published',
+    title:
+      'A Review of Scalable Agent-Based Simulation Frameworks for Liquidity Collapse in Limit Order Book Markets',
+    authors: ['Dhruva G. Shankar', 'Ankith Krishna Bhargav'],
+    context:
+      'International Journal of Advanced Scientific Innovation, Vol. 8, Issue 11, November 2026, ISSN 2582-8436 · DOI 10.5281/zenodo.24300586',
+    externalLinks: [
+      { label: 'IJASI', href: 'https://www.ijasi.org/index.php/ijasi/article/view/188' },
+      { label: 'DOI', href: 'https://doi.org/10.5281/zenodo.24300586' },
+    ],
+    paper: {
+      label: 'Read paper',
+      href: 'https://drive.google.com/file/d/19K4SyiHBeWw9s7q9oDLaBdnwU1767gxz/view?usp=drive_link',
+    },
+    code: {
+      label: 'Code',
+      href: 'https://github.com/AnkithKrishnaBhargav/Liquidity_Simulation',
+    },
+    projectHref: '#markets',
+  },
+  {
+    venue: 'Manuscript 2026',
+    status: 'Draft',
+    title: 'Fair allocation of carbon credits under emissions heterogeneity',
+    authors: ['Ankith Krishna Bhargav'],
+    context: 'Draft manuscript.',
+    paper: {
+      label: 'Read draft',
+      href: 'https://drive.google.com/file/d/1kmshpYIib6k7k-mBQUZ8Dxhrh8TwCBZe/view?usp=drive_link',
+    },
+    code: {
+      label: 'Code',
+      href: 'https://github.com/AnkithKrishnaBhargav/Carbon_Credits_allocation',
+    },
+    projectHref: '#carbon',
+  },
+];
+
 /* ---------- Archive ---------- */
 
 const gh = (repo: string) => `https://github.com/AnkithKrishnaBhargav/${repo}`;
@@ -362,13 +467,17 @@ export const record: { title: string; entries: readonly Entry[] }[] = [
         when: 'Expected 2027',
         what: 'B.E. in Artificial Intelligence and Machine Learning',
         where: 'BMS College of Engineering, Bengaluru',
-        detail: 'CGPA 9.31 / 10',
+        detail: 'CGPA 9.36 / 10',
       },
       {
         when: '2023',
         what: 'XII, Pre-University College',
         where: 'The Learning Centre, Mangalore',
-        detail: ['Karnataka PUC · 93.5% overall · 95% PCMC', 'JEE Mains 96.41 percentile'],
+        detail: [
+          'Karnataka PUC · 93.5% overall · 95% PCMC',
+          'JEE Mains 96.41 percentile',
+          'KCET rank 2204',
+        ],
       },
     ],
   },

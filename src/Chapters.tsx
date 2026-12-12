@@ -7,6 +7,7 @@ import {
   isCase,
   person,
   experience,
+  publications,
   record,
   skills,
   type CaseId,
@@ -21,7 +22,7 @@ function drivePreview(href: string) {
   return id ? `https://drive.google.com/file/d/${id}/preview` : href;
 }
 
-function Mark({ name }: { name: 'github' | 'paper' }) {
+function Mark({ name }: { name: 'github' | 'paper' | 'external' }) {
   const common = {
     viewBox: '0 0 24 24',
     fill: 'none',
@@ -35,6 +36,15 @@ function Mark({ name }: { name: 'github' | 'paper' }) {
     return (
       <svg {...common}>
         <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6.1a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.7 2.7 5.8 5.5 6.1-.6.6-.6 1.2-.5 2V21" />
+      </svg>
+    );
+  }
+  if (name === 'external') {
+    return (
+      <svg {...common}>
+        <path d="M14 4h6v6" />
+        <path d="M10 14 20 4" />
+        <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
       </svg>
     );
   }
@@ -110,14 +120,27 @@ export function ChapterHead({ chapter, kickerAfter = false }: { chapter: Chapter
       </h2>
       {kickerAfter && <p className="ch__kicker">{chapter.kicker}</p>}
       {chapter.subtitle && <p className="ch__sub">{chapter.subtitle}</p>}
-      {(chapter.meta.length > 0 || chapter.link || chapter.paper) && (
+      {(chapter.meta.length > 0 || chapter.link || chapter.paper || chapter.publishedLink) && (
         <p className="ch__meta">
           {chapter.meta.map((m) =>
-            m === 'Draft paper' && chapter.paper ? (
+            chapter.paper && m === chapter.paper.label ? (
               <PaperLink key={m} paper={chapter.paper} />
             ) : (
               <span key={m}>{m}</span>
             ),
+          )}
+          {chapter.publishedLink && (
+            <a
+              className="ch__chip"
+              href={chapter.publishedLink.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="also__icon">
+                <Mark name="external" />
+              </span>
+              {chapter.publishedLink.label}
+            </a>
           )}
           {chapter.link && (
             <a className="ch__chip" href={chapter.link.href}>
@@ -169,6 +192,76 @@ function Experience({ chapter }: { chapter: Chapter }) {
             <p className="point__n num">{String(i + 1).padStart(2, '0')}</p>
             <p className="point__k">{point.label}</p>
             <p className="point__t">{point.text}</p>
+          </Rise>
+        ))}
+      </ul>
+    </Frame>
+  );
+}
+
+function Publications({ chapter }: { chapter: Chapter }) {
+  return (
+    <Frame chapter={chapter} className="ch--publications">
+      <ul className="pubs">
+        {publications.map((pub) => (
+          <Rise as="li" key={pub.title} className="pub__row">
+            <span className="pub__venue num">{pub.venue}</span>
+            <div className="pub__content">
+              <span
+                className={
+                  pub.status === 'Published'
+                    ? 'pub__badge pub__badge--published'
+                    : 'pub__badge pub__badge--draft'
+                }
+              >
+                {pub.status}
+              </span>
+              <h3 className="pub__title">{pub.title}</h3>
+              <p className="pub__authors">
+                {pub.authors.map((author, index) => (
+                  <span key={author}>
+                    {index > 0 && ', '}
+                    {author === person.name ? (
+                      <span className="pub__me">{author}</span>
+                    ) : (
+                      author
+                    )}
+                  </span>
+                ))}
+              </p>
+              <p className="pub__context num">{pub.context}</p>
+              <div className="pub__chips">
+                {pub.externalLinks?.map((link) => (
+                  <a
+                    key={link.href}
+                    className="ch__chip"
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="also__icon">
+                      <Mark name="external" />
+                    </span>
+                    {link.label}
+                  </a>
+                ))}
+                <PaperLink paper={pub.paper} />
+                <a
+                  className="ch__chip"
+                  href={pub.code.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="also__icon">
+                    <Mark name="github" />
+                  </span>
+                  {pub.code.label}
+                </a>
+                <a className="ch__chip ch__chip--plain" href={pub.projectHref}>
+                  Related project <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
           </Rise>
         ))}
       </ul>
@@ -415,6 +508,8 @@ export function Chapters({ Case }: { Case: ComponentType<CaseProps> }) {
         switch (c.id) {
           case 'experience':
             return <Experience key={c.id} chapter={c} />;
+          case 'publications':
+            return <Publications key={c.id} chapter={c} />;
           case 'archive':
             return <Archive key={c.id} chapter={c} />;
           case 'record':
