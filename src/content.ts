@@ -358,7 +358,7 @@ export const publications: readonly Publication[] = [
     venue: 'IEEE ICSIT 2026',
     status: 'Published',
     title: 'Solar Power Output Prediction Using PSO-Optimized LSTM with CUDA-Accelerated Training',
-    authors: ['Spoorthi G S', 'Abhijna S P', 'Ankith Krishna Bhargav', 'Abhay K R Gowda', 'Amogh K S'],
+    authors: ['Abhijna S P', 'Ankith Krishna Bhargav', 'Abhay K R Gowda', 'Amogh K S'],
     context:
       '2026 International Conference on Sustainability, Innovation & Technology (ICSIT), Nagpur, 26–27 September 2026 · DOI 10.1109/ICSIT70359.2026.11765336',
     externalLinks: [
@@ -379,7 +379,7 @@ export const publications: readonly Publication[] = [
     status: 'Published',
     title:
       'A Review of Scalable Agent-Based Simulation Frameworks for Liquidity Collapse in Limit Order Book Markets',
-    authors: ['Dhruva G. Shankar', 'Ankith Krishna Bhargav', 'Supriya P', 'Varsha R'],
+    authors: ['Dhruva G. Shankar', 'Ankith Krishna Bhargav'],
     context:
       'International Journal of Advanced Scientific Innovation, Vol. 8, Issue 11, November 2026, ISSN 2582-8436 · DOI 10.5281/zenodo.24300586',
     externalLinks: [
