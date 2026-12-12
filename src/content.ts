@@ -44,7 +44,7 @@ export type Key = {
 };
 
 export const keys: readonly Key[] = [
-  { value: '9.31', label: 'CGPA' },
+  { value: '9.36', label: 'CGPA' },
   { value: 'Bangalore', label: 'Location' },
   { value: 'B.E - AIML', label: 'BMSCE' },
 ];
@@ -467,13 +467,17 @@ export const record: { title: string; entries: readonly Entry[] }[] = [
         when: 'Expected 2027',
         what: 'B.E. in Artificial Intelligence and Machine Learning',
         where: 'BMS College of Engineering, Bengaluru',
-        detail: 'CGPA 9.31 / 10',
+        detail: 'CGPA 9.36 / 10',
       },
       {
         when: '2023',
         what: 'XII, Pre-University College',
         where: 'The Learning Centre, Mangalore',
-        detail: ['Karnataka PUC · 93.5% overall · 95% PCMC', 'JEE Mains 96.41 percentile'],
+        detail: [
+          'Karnataka PUC · 93.5% overall · 95% PCMC',
+          'JEE Mains 96.41 percentile',
+          'KCET rank 2204',
+        ],
       },
     ],
   },
