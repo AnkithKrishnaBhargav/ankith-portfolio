@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { ChapterHead, Chapters, Footer, type CaseProps } from './Chapters';
 import { keys, person } from './content';
-import { Intro, type IntroPhase } from './Intro';
+import { Intro } from './Intro';
 import { CaseFacts, CaseVisual } from './Sketch';
 import { useCaseTrack } from './scroll';
 import { Tilt } from './tilt';
@@ -28,9 +28,9 @@ function Rail() {
   );
 }
 
-function Hero({ phase }: { phase: IntroPhase }) {
+function Hero() {
   return (
-    <section className="hp" data-intro={phase} aria-labelledby="hero-name">
+    <section className="hp" aria-labelledby="hero-name">
       <div className="hp__photo">
         <div className="hp__frame">
           <img
@@ -81,12 +81,12 @@ function CaseSequence({ chapter, id }: CaseProps) {
   );
 }
 
-export function Portrait({ introPhase }: { introPhase: IntroPhase }) {
+export function Portrait() {
   return (
     <div className="portrait">
       <Rail />
       <main id="top" className="pt">
-        <Hero phase={introPhase} />
+        <Hero />
         <Chapters Case={CaseSequence} />
       </main>
       <Footer />

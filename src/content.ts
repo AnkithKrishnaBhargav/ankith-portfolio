@@ -21,13 +21,21 @@ export const person = {
 export const intro = {
   open: 'Open to AI/ML roles & research',
   title: 'Artificial Intelligence & Machine Learning Engineer',
-  who: 'I am a final-year B.E. undergraduate in Artificial Intelligence and Machine Learning at BMS College of Engineering, with a strong interest in building practical, end-to-end AI systems.',
-  what: [
-    'My work spans machine learning, natural language processing, generative AI, retrieval-augmented generation, and data-driven applications. I enjoy taking AI solutions beyond theory, working through data preparation, model development, evaluation, API integration, and deployment-oriented workflows.',
-    'Academic projects, hands-on experimentation, and an internship are part of that. Through them I have worked with Python, machine learning libraries, NLP pipelines, vector embeddings, RAG architectures, FastAPI, Git, and pytest.',
-    'I am particularly interested in building and deploying AI systems that combine machine learning with practical software engineering.',
-    'I am always interested in connecting with professionals and teams working on meaningful problems in AI and technology.',
+  headlineLead: 'I build AI for when things',
+  headlinePhrases: [
+    'get unpredictable.',
+    'stop being fair.',
+    'start to break.',
+    'need to scale.',
   ],
+  edu: 'Final-year B.E. AIML undergraduate at BMSCE.',
+  body: 'I’m drawn to problems where the textbook answer stops working: when the data turns noisy, conditions shift mid-run, or “fair” and “efficient” pull in opposite directions. I work across machine learning, NLP and generative AI, and I take ideas past the notebook, through data, models and evaluation, into systems that hold up when someone actually uses them.',
+  pubCard: {
+    title: 'When an idea holds up, I write it up.',
+    sub: 'Two papers published in 2026, at IEEE and IJASI',
+    cta: 'Read the papers',
+    href: '#publications',
+  },
 } as const;
 
 export type Key = {
