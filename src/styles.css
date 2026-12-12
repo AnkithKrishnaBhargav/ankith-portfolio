@@ -470,6 +470,11 @@ code {
   overflow-wrap: anywhere;
 }
 
+.plate__lines {
+  display: grid;
+  gap: 8px;
+}
+
 .plate__chips {
   display: flex;
   flex-wrap: wrap;

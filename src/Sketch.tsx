@@ -446,6 +446,14 @@ export function CaseFacts({ id }: { id: CaseId }) {
                 ))}
               </ul>
             </dd>
+          ) : Array.isArray(row.v) ? (
+            <dd>
+              <ul className="plate__lines num">
+                {row.v.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </dd>
           ) : (
             <dd>{row.v}</dd>
           )}
