@@ -12,6 +12,69 @@ Written 29 September 2026. Brought in line with the built site on 1 October 2026
 - He is a final-year engineering student. He wants the site to be distinct and unusually strong, not a standard hero / skills / project-card template.
 - His GitHub avatar is a space wallpaper. The portrait on the site is `assets/ankith-portrait.jpg`.
 
+## Late December 2026 update (12 December 2026, second pass) — wins over everything below, including the first December update
+
+Two changes: the curiosity band's flow becomes a ring, and the Markets case copy is rewritten from the Liquidity Lab repository. Nothing else on the page changes.
+
+### A. Curiosity band: ring flow
+
+Scope: only the flow diagram inside `CuriosityHero` (`CuriosityFlow`, `FlowNode`, `FlowConnector`). The copy column (`.curiosity__copy`: eyebrow, headline, paragraph, three cards, closing line, “Explore My Projects →” to `#markets`), the background gradient, the Caveat font, the landscape 55% flow / 45% copy split and the portrait copy-first order (`order: -1`) all stay as they are.
+
+Remove: the scattered absolute node slots (n1–n5 percentages, flow height 800px in portrait), all hand-drawn connector curves (`flow-paths--wide`, `flow-paths--narrow`), the long return arcs (`flow-return--wide`, `flow-return--narrow`), and the measuring logic in `FlowConnector`. The rules for those under Current build are superseded.
+
+Step data in `steps` (title is one word now; notes stay handwritten):
+
+| n | title | note |
+|---|---|---|
+| 01 | Research | there has to be a better way... |
+| 02 | Prototype | let me try it myself |
+| 03 | Break it | okay... why did that happen? |
+| 04 | Understand | what did I miss? |
+| 05 | Ship it | now make it useful |
+
+Keep each step’s existing icon if it fits the pill; numbers show as “01”–“05” in the cyan `#39E6C0`.
+
+**Landscape (desktop):** one SVG/positioned layout, square-ish (about 680 × 450 at the band’s flow width, scaling with it).
+- A single thin circle (stroke 1.5px, the existing cyan-to-purple gradient `#39e6c0 → #a66cff`, about 55% opacity) is the only connector.
+- Centre of the circle: a Caveat line “a random question”, then “What if...?” large (about 34px, weight 500, white), then a smaller Caveat line “every project starts here”. The centre is not a pill and has no border.
+- Five step pills sit on the circle, evenly spaced at 72°, starting at the top and going clockwise: 01 top, 02 right, 03 bottom-right, 04 bottom-left, 05 left. Each pill: dark fill, 1px teal border, 12px radius, number then title on one line.
+- Five small chevrons sit on the circle halfway between neighbouring pills, pointing clockwise, so the direction and the loop are clear without a return arc.
+- Each note sits outside the circle next to its pill (01 to the right of the top pill, 02 to the right, 03 below right, 04 below left, 05 to the left), never overlapping a pill, the circle, or another note. Caveat, about 17px, muted teal `#8fb8b0`.
+- Tilt: each step pill keeps the shared `Tilt` (class `tilt-card`) as before; the centre “What if...?” no longer tilts because it is no longer a node.
+
+**Portrait (phone):** no ring. A vertical list:
+- Caveat “a random question”, then “What if...?” at about 26px.
+- Five rows, each: a 26px numbered circle (cyan border; row 05 purple border) on the left, then the title (14px, weight 500) with its note in Caveat underneath. A 1px cyan-to-purple line runs down between the circles.
+- Under the last row, a Caveat line “↺ ...and back to the next question”.
+- Fits from 320px wide with no overflow and no overlapping text.
+
+Reduced motion: no change needed (the ring is static). The section still starts 56px below the hero keys in portrait.
+
+### B. Markets case copy (from the Liquidity Lab repository)
+
+Source of truth: the Liquidity Lab repo he shared on 12 December 2026, and in particular its own claims audit (`FRONTEND_PLAN.md`, section “Claims to visualise”). Only claims that audit marks as supported are used.
+
+Keep exactly as now: the short heading “As the book thins”, the anchor id `markets`, the figure (do not change the drawing, its playback, or its caption), the Shocks chips (`sell_shock`, `liquidity_freeze`, `volatility_spike`, `market_panic`), the plain “Ongoing” status text, and the chips GitHub `Liquidity_Simulation`, “IJASI paper” and “DOI”. Do not add “Team project”, “Flagship”, or a Live demo chip. A Live demo chip will be added later, when the web app is on Vercel.
+
+Change:
+- Kicker and nav label (`short`): kicker “01 · Liquidity” and nav label “Liquidity” (keep anchor id `markets` unchanged).
+- Paper title line (the larger line under the kicker, `subtitle`): “Liquidity Lab: how electronic markets break”.
+- About: “A research platform for studying how liquidity disappears from electronic markets. A C++20 limit order book sits at the core, with a Python research layer and an interactive web app on top.”
+- Happening: “Market makers and momentum, liquidity, noise and institutional traders share a price-time-priority book with a PPO-trained market maker. The market is hit with sell-offs, liquidity freezes, volatility spikes and panics. Every run is seeded and replayable, and the web app checks each figure against its raw data.”
+- Gained, three lines:
+  1. “Scales to 100,000 agents: 515,213 orders matched in 3.8 s (about 134k orders/s) in 619 MB.”
+  2. “Across 25 runs per regime, freezes crashed the market 44% of the time and panics 64%; plain sell-offs never did.”
+  3. “Under a sell shock, one market maker crashed in 20 of 20 runs; with two or more, 0 of 20.”
+- Stack chips, in this order: C++20, CMake, Python, PyTorch, Gymnasium, NumPy, FastAPI, Pydantic, React, TypeScript, D3, Vite. Remove Streamlit, Stable-Baselines3, Ray/RLlib, Plotly, pandas, SciPy and SQLite from this case.
+
+Never put these on the site (the repo’s own audit says the data does not support them): a “phantom recovery” of 28–185 ticks, an “N ≥ 5 market makers” threshold, “quote withdrawal alone causes the crash”, 1,000,000 agents, ~6M order operations per second, CUDA or GPU speedups (the GPU runs were CPU tensor emulation), and multi-machine distributed runs (tests used loopback only). Also remove “CUDA-accelerated batch inference” from section 4 of Flagship work below if it is shown anywhere on the page.
+
+Skills: if “Gymnasium, Stable-Baselines3, Ray/RLlib” or “Streamlit, Plotly, SQLite” appear in the Skills chips only because of this project, leave them for now; the Skills block is not part of this pass.
+
+### C. Checks
+
+At 320, 390, 1100 and 1440 wide: the ring has no overlapping notes, pills or chevrons and scales with the column; the phone list has no overflow; the curiosity copy column is unchanged; the Markets table shows the new rows and stack; the figure is unchanged; `npm run build` passes. Add a dated phase-log entry at the bottom of this file.
+
 ## December 2026 update (12 December 2026) — wins over everything below
 
 This pass changes the hero, the section order, and adds a Publications section. Where any line further down (Current build, Design direction, phase log) disagrees with this section, this section wins. Bullets below that are superseded are marked “Superseded 12 Dec 2026”.
