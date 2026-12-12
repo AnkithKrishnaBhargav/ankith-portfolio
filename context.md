@@ -593,4 +593,17 @@ Decisions:
 - Updated CGPA to `9.36` in hero keys and Record, added “KCET rank 2204” as its own line under JEE Mains in Record, and replaced `assets/Ankith_Krishna_Bhargav_Resume.pdf` with `Ankith_MainResume.pdf` (334,436 bytes, SHA-256 `5DC06E8A0DD4BA3FC59B8DFE6AE46803089FCA3EC97000A0C380E5D3EA1CA996`).
 - Verified `npm run build` and tested the live Vite dev server at 320px, 390px, 1100px, and 1440px plus `prefers-reduced-motion: reduce`: nav order and active highlight, `#experience` / `#publications` / `#markets` anchors, zero headline wrap or layout shift, publications card scroll, Drive preview open/close from new chips, zero horizontal overflow, and resume PDF fetch (`200`, `application/pdf`, 334,436 bytes).
 
+### Late December 2026 update — second pass (12 December 2026)
+
+Files edited: `src/CuriosityHero.tsx`, `src/content.ts`, `src/Sketch.tsx`, `src/styles.css`, and `context.md`.
+
+Decisions:
+
+- Replaced the curiosity flow diagram in `src/CuriosityHero.tsx` and `src/styles.css`. Removed the scattered absolute node slots, `FlowConnector` measuring code, wide/narrow hand-drawn paths, and return arcs. Copy column, band background, landscape 55/45 split, portrait copy-first order (`order: -1`), portrait 56px top spacing, and the `#markets` link are unchanged.
+- Landscape curiosity flow is now a single 680 × 450 proportional ring (`container-type: inline-size`) with a 1.5px cyan-to-purple gradient circle (`55%` opacity), borderless non-tilting centre text (“a random question” / “What if...?” / “every project starts here”), five clockwise `Tilt` step pills at 72° intervals (`01` Research, `02` Prototype, `03` Break it, `04` Understand, `05` Ship it) keeping their icons and cyan numbers, five clockwise chevrons halfway between pills, and Caveat notes outside the ring beside each pill.
+- Portrait curiosity flow is now a vertical numbered list: “a random question” / “What if...?” header, five rows with 26px numbered circles (cyan border on 01–04, purple border on 05) connected by a 1px cyan-to-purple line, title and Caveat note per row, and “↺ ...and back to the next question” underneath.
+- Rewrote the Markets case in `src/content.ts` (and added multi-line `PlateRow.v` support in `CaseFacts` in `src/Sketch.tsx` without touching `BookSketch`): renamed visible nav label to “Liquidity” and kicker to “01 · Liquidity” while keeping anchor id `markets` unchanged; updated `subtitle` to “Liquidity Lab: how electronic markets break”, About, Happening, three Gained lines, and the 12 Stack chips (`C++20` through `Vite`). Heading, figure, Shocks chips, “Ongoing”, and GitHub / IJASI paper / DOI chips are unchanged; Skills block untouched; none of the unsupported claims appear on the page.
+- Verified `npm run build` and checked 320px, 390px, 1100px, and 1440px in the browser: zero overlaps or clipping on the ring at 1100px and 1440px, single-line landscape nav with “Liquidity”, zero horizontal overflow on portrait at 320px and 390px, curiosity copy column unchanged, Liquidity table shows the new rows and stack, and the depth figure is unchanged.
+
+
 
