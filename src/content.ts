@@ -60,19 +60,26 @@ export type Chapter = {
 
 export const chapters: readonly Chapter[] = [
   {
-    id: 'carbon',
-    short: 'Carbon',
-    kicker: '01 · Carbon',
-    title: 'At the limit',
-    subtitle: 'Fair allocation of carbon credits under emissions heterogeneity',
-    meta: ['Draft paper'],
+    id: 'experience',
+    short: 'Experience',
+    kicker: 'Experience',
+    title: 'Trainee AI Analyst Intern, MathCo (The Math Company)',
+    meta: ['June 2026 – September 2026'],
+  },
+  {
+    id: 'markets',
+    short: 'Markets',
+    kicker: '01 · Markets',
+    title: 'As the book thins',
+    subtitle: 'Liquidity collapse in electronic markets',
+    meta: ['Ongoing', 'Draft paper'],
     link: {
-      label: 'Carbon_Credits_allocation',
-      href: 'https://github.com/AnkithKrishnaBhargav/Carbon_Credits_allocation',
+      label: 'Liquidity_Simulation',
+      href: 'https://github.com/AnkithKrishnaBhargav/Liquidity_Simulation',
     },
     paper: {
       label: 'Draft paper',
-      href: 'https://drive.google.com/file/d/1kmshpYIib6k7k-mBQUZ8Dxhrh8TwCBZe/view?usp=drive_link',
+      href: 'https://drive.google.com/file/d/19K4SyiHBeWw9s7q9oDLaBdnwU1767gxz/view?usp=drive_link',
     },
   },
   {
@@ -93,9 +100,25 @@ export const chapters: readonly Chapter[] = [
     },
   },
   {
+    id: 'carbon',
+    short: 'Carbon',
+    kicker: '03 · Carbon',
+    title: 'At the limit',
+    subtitle: 'Fair allocation of carbon credits under emissions heterogeneity',
+    meta: ['Draft paper'],
+    link: {
+      label: 'Carbon_Credits_allocation',
+      href: 'https://github.com/AnkithKrishnaBhargav/Carbon_Credits_allocation',
+    },
+    paper: {
+      label: 'Draft paper',
+      href: 'https://drive.google.com/file/d/1kmshpYIib6k7k-mBQUZ8Dxhrh8TwCBZe/view?usp=drive_link',
+    },
+  },
+  {
     id: 'evacuation',
     short: 'Evacuation',
-    kicker: '03 · Evacuation',
+    kicker: '04 · Evacuation',
     title: 'A route still open',
     subtitle: 'Disaster evacuation optimisation agent',
     meta: ['GitHub project'],
@@ -103,29 +126,6 @@ export const chapters: readonly Chapter[] = [
       label: 'Disaster_Evacuation_agent',
       href: 'https://github.com/AnkithKrishnaBhargav/Disaster_Evacuation_agent',
     },
-  },
-  {
-    id: 'markets',
-    short: 'Markets',
-    kicker: '04 · Markets',
-    title: 'As the book thins',
-    subtitle: 'Liquidity collapse in electronic markets',
-    meta: ['Ongoing', 'Draft paper'],
-    link: {
-      label: 'Liquidity_Simulation',
-      href: 'https://github.com/AnkithKrishnaBhargav/Liquidity_Simulation',
-    },
-    paper: {
-      label: 'Draft paper',
-      href: 'https://drive.google.com/file/d/19K4SyiHBeWw9s7q9oDLaBdnwU1767gxz/view?usp=drive_link',
-    },
-  },
-  {
-    id: 'experience',
-    short: 'Experience',
-    kicker: 'Experience',
-    title: 'Trainee AI Analyst Intern, MathCo (The Math Company)',
-    meta: ['June 2026 – September 2026'],
   },
   {
     id: 'archive',
