@@ -120,14 +120,27 @@ export function ChapterHead({ chapter, kickerAfter = false }: { chapter: Chapter
       </h2>
       {kickerAfter && <p className="ch__kicker">{chapter.kicker}</p>}
       {chapter.subtitle && <p className="ch__sub">{chapter.subtitle}</p>}
-      {(chapter.meta.length > 0 || chapter.link || chapter.paper) && (
+      {(chapter.meta.length > 0 || chapter.link || chapter.paper || chapter.publishedLink) && (
         <p className="ch__meta">
           {chapter.meta.map((m) =>
-            m === 'Draft paper' && chapter.paper ? (
+            chapter.paper && m === chapter.paper.label ? (
               <PaperLink key={m} paper={chapter.paper} />
             ) : (
               <span key={m}>{m}</span>
             ),
+          )}
+          {chapter.publishedLink && (
+            <a
+              className="ch__chip"
+              href={chapter.publishedLink.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="also__icon">
+                <Mark name="external" />
+              </span>
+              {chapter.publishedLink.label}
+            </a>
           )}
           {chapter.link && (
             <a className="ch__chip" href={chapter.link.href}>

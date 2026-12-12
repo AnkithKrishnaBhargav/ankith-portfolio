@@ -70,6 +70,7 @@ export type Chapter = {
   meta: readonly string[];
   link?: Link;
   paper?: Link;
+  publishedLink?: Link;
 };
 
 export const chapters: readonly Chapter[] = [
@@ -93,14 +94,18 @@ export const chapters: readonly Chapter[] = [
     kicker: '01 · Markets',
     title: 'As the book thins',
     subtitle: 'Liquidity collapse in electronic markets',
-    meta: ['Ongoing', 'Draft paper'],
+    meta: ['Ongoing', 'IJASI paper'],
     link: {
       label: 'Liquidity_Simulation',
       href: 'https://github.com/AnkithKrishnaBhargav/Liquidity_Simulation',
     },
     paper: {
-      label: 'Draft paper',
+      label: 'IJASI paper',
       href: 'https://drive.google.com/file/d/19K4SyiHBeWw9s7q9oDLaBdnwU1767gxz/view?usp=drive_link',
+    },
+    publishedLink: {
+      label: 'DOI',
+      href: 'https://doi.org/10.5281/zenodo.24300586',
     },
   },
   {
@@ -110,14 +115,18 @@ export const chapters: readonly Chapter[] = [
     title: 'A forecast that travels',
     subtitle:
       'Solar power output prediction using PSO-optimised LSTM with CUDA-accelerated training',
-    meta: ['Draft paper'],
+    meta: ['IEEE paper'],
     link: {
       label: 'SolarOutput_LSTM_CUDA',
       href: 'https://github.com/AnkithKrishnaBhargav/SolarOutput_LSTM_CUDA',
     },
     paper: {
-      label: 'Draft paper',
+      label: 'IEEE paper',
       href: 'https://drive.google.com/file/d/1yAqXACZc46imeZiM6Bzgz5QiZVSLTsTA/view?usp=drive_link',
+    },
+    publishedLink: {
+      label: 'IEEE Xplore',
+      href: 'https://ieeexplore.ieee.org/document/11765336',
     },
   },
   {
