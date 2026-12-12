@@ -47,7 +47,7 @@ export function Intro() {
       </h1>
       <p className="intro__title">{intro.title}</p>
       <p className="intro__headline" aria-live="off">
-        <span className="intro__lead">{intro.headlineLead}</span>
+        <span className="intro__lead">{intro.headlineLead}</span>{' '}
         <span className="intro__rot">
           <span className="sr-only">{intro.headlinePhrases[0]}</span>
           <span className="intro__rot-sizer" aria-hidden="true">

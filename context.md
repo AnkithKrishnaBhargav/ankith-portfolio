@@ -517,3 +517,17 @@ Decisions, already reflected in Current build and Design direction. Do not undo 
 - Portrait photo: `.hp__frame` is `aspect-ratio: 751 / 930`, `object-fit: cover`, `object-position: 50% 0`, 16px radius, 1px hairline, no offset plate. The crop ends at the top of the belt. Landscape `.hl__frame` stays `751 / 994` with no border.
 - Hero key value is `B.E - AIML`. Label stays `BMSCE`.
 
+### December 2026 update (12 December 2026)
+
+Files edited: `assets/Ankith_Krishna_Bhargav_Resume.pdf`, `src/App.tsx`, `src/Chapters.tsx`, `src/CuriosityHero.tsx`, `src/Intro.tsx`, `src/Landscape.tsx`, `src/Portrait.tsx`, `src/content.ts`, `src/styles.css`, and this log. Removed `assets/Ankith_MainResume.pdf` after copying its bytes over `assets/Ankith_Krishna_Bhargav_Resume.pdf`.
+
+Decisions:
+
+- Section order updated to Hero → Curiosity band → Experience → Publications → Markets → Solar → Carbon → Evacuation → Archive → Record → Contact. `CuriosityHero` CTA now points to `#markets`. Case kickers renumbered `01 · Markets`, `02 · Solar`, `03 · Carbon`, `04 · Evacuation`. Markets copy was left untouched for a separate pass.
+- Hero replaced in both Landscape and Portrait: removed `useIntroPhase` timer sequence and `intro.who` / `intro.what`. Added two-line headline (“I build AI for when things” + rotating `--violet` phrases: “get unpredictable.”, “stop being fair.”, “start to break.”, “need to scale.”; ~2.3s hold + 350ms cross-fade; fixed sizer height so layout never shifts; `prefers-reduced-motion` stays on “get unpredictable.”; `aria-live="off"` with screen-reader text for the first phrase only and `aria-hidden` on rotating copies), BMSCE line, new paragraph, non-tilting Publications link card (`#publications`, border turns `--lilac` on hover, wraps CTA under sub-line on narrow phones), and keys visible immediately.
+- Added `#publications` (`ChapterId: 'publications'`, nav label “Publications”, title “Research, written up.”) in both Landscape (two-column ledger rows) and Portrait (single-column rows), with Published (green tint) and Draft (neutral) badges, Ankith highlighted in ink weight 500, and `.ch__chip` pills for IEEE ICSIT 2026, IJASI 2026, and the carbon draft manuscript. Reused the existing Drive preview dialog for “Read paper” / “Read draft”. Landscape header uses fluid sizing so all 9 nav items fit on a single line at 1100px as well as 1440px.
+- Updated case paper chips: Solar “IEEE paper” (Drive preview) + “IEEE Xplore” pill; Markets “IJASI paper” (Drive preview) + “DOI” pill; Carbon keeps “Draft paper”; Evacuation unchanged.
+- Updated CGPA to `9.36` in hero keys and Record, added “KCET rank 2204” as its own line under JEE Mains in Record, and replaced `assets/Ankith_Krishna_Bhargav_Resume.pdf` with `Ankith_MainResume.pdf` (334,436 bytes, SHA-256 `5DC06E8A0DD4BA3FC59B8DFE6AE46803089FCA3EC97000A0C380E5D3EA1CA996`).
+- Verified `npm run build` and tested the live Vite dev server at 320px, 390px, 1100px, and 1440px plus `prefers-reduced-motion: reduce`: nav order and active highlight, `#experience` / `#publications` / `#markets` anchors, zero headline wrap or layout shift, publications card scroll, Drive preview open/close from new chips, zero horizontal overflow, and resume PDF fetch (`200`, `application/pdf`, 334,436 bytes).
+
+
