@@ -51,7 +51,13 @@ export const keys: readonly Key[] = [
 
 export type CaseId = 'carbon' | 'solar' | 'evacuation' | 'markets';
 
-export type ChapterId = CaseId | 'experience' | 'archive' | 'record' | 'contact';
+export type ChapterId =
+  | CaseId
+  | 'experience'
+  | 'publications'
+  | 'archive'
+  | 'record'
+  | 'contact';
 
 export type Link = { label: string; href: string };
 
@@ -73,6 +79,13 @@ export const chapters: readonly Chapter[] = [
     kicker: 'Experience',
     title: 'Trainee AI Analyst Intern, MathCo (The Math Company)',
     meta: ['June 2026 – September 2026'],
+  },
+  {
+    id: 'publications',
+    short: 'Publications',
+    kicker: 'Publications',
+    title: 'Research, written up.',
+    meta: [],
   },
   {
     id: 'markets',
@@ -314,6 +327,81 @@ export const experience: readonly Beat[] = [
   {
     label: 'Evaluation',
     text: 'Evaluated the pipelines on accuracy and precision, worked through the errors, and refined the models and retrieval from what they showed.',
+  },
+];
+
+/* ---------- Publications ---------- */
+
+export type Publication = {
+  venue: string;
+  status: 'Published' | 'Draft';
+  title: string;
+  authors: readonly string[];
+  context: string;
+  externalLinks?: readonly Link[];
+  paper: Link;
+  code: Link;
+  projectHref: `#${CaseId}`;
+};
+
+export const publications: readonly Publication[] = [
+  {
+    venue: 'IEEE ICSIT 2026',
+    status: 'Published',
+    title: 'Solar Power Output Prediction Using PSO-Optimized LSTM with CUDA-Accelerated Training',
+    authors: ['Spoorthi G S', 'Abhijna S P', 'Ankith Krishna Bhargav', 'Abhay K R Gowda', 'Amogh K S'],
+    context:
+      '2026 International Conference on Sustainability, Innovation & Technology (ICSIT), Nagpur, 26–27 September 2026 · DOI 10.1109/ICSIT70359.2026.11765336',
+    externalLinks: [
+      { label: 'IEEE Xplore', href: 'https://ieeexplore.ieee.org/document/11765336' },
+    ],
+    paper: {
+      label: 'Read paper',
+      href: 'https://drive.google.com/file/d/1yAqXACZc46imeZiM6Bzgz5QiZVSLTsTA/view?usp=drive_link',
+    },
+    code: {
+      label: 'Code',
+      href: 'https://github.com/AnkithKrishnaBhargav/SolarOutput_LSTM_CUDA',
+    },
+    projectHref: '#solar',
+  },
+  {
+    venue: 'IJASI 2026',
+    status: 'Published',
+    title:
+      'A Review of Scalable Agent-Based Simulation Frameworks for Liquidity Collapse in Limit Order Book Markets',
+    authors: ['Dhruva G. Shankar', 'Ankith Krishna Bhargav', 'Supriya P', 'Varsha R'],
+    context:
+      'International Journal of Advanced Scientific Innovation, Vol. 8, Issue 11, November 2026, ISSN 2582-8436 · DOI 10.5281/zenodo.24300586',
+    externalLinks: [
+      { label: 'IJASI', href: 'https://www.ijasi.org/index.php/ijasi/article/view/188' },
+      { label: 'DOI', href: 'https://doi.org/10.5281/zenodo.24300586' },
+    ],
+    paper: {
+      label: 'Read paper',
+      href: 'https://drive.google.com/file/d/19K4SyiHBeWw9s7q9oDLaBdnwU1767gxz/view?usp=drive_link',
+    },
+    code: {
+      label: 'Code',
+      href: 'https://github.com/AnkithKrishnaBhargav/Liquidity_Simulation',
+    },
+    projectHref: '#markets',
+  },
+  {
+    venue: 'Manuscript 2026',
+    status: 'Draft',
+    title: 'Fair allocation of carbon credits under emissions heterogeneity',
+    authors: ['Ankith Krishna Bhargav'],
+    context: 'Draft manuscript.',
+    paper: {
+      label: 'Read draft',
+      href: 'https://drive.google.com/file/d/1kmshpYIib6k7k-mBQUZ8Dxhrh8TwCBZe/view?usp=drive_link',
+    },
+    code: {
+      label: 'Code',
+      href: 'https://github.com/AnkithKrishnaBhargav/Carbon_Credits_allocation',
+    },
+    projectHref: '#carbon',
   },
 ];
 
